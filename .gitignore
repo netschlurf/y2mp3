@@ -1,0 +1,18 @@
+# virtualenv (contains yt-dlp and the bundled deno binary)
+.venv/
+
+# python bytecode
+__pycache__/
+*.pyc
+
+# downloaded / generated audio
+*.mp3
+*.m4a
+*.webm
+*.opus
+*.wav
+*.pm3
+
+# local runtime output dirs (cover.sh -> ./downloads, join.py scratch -> ./mixit)
+/downloads/
+/mixit/

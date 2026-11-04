@@ -1,0 +1,14 @@
+#!/bin/sh
+# Launcher for y2mp3.
+#
+# Uses the project virtualenv (yt-dlp) and puts the bundled deno on PATH so
+# yt-dlp's YouTube extraction works reliably.
+#
+# LD_LIBRARY_PATH is cleared on purpose: an ambient LD_LIBRARY_PATH (e.g. set
+# by some IDE/extension environments) can ship an incompatible libstdc++ that
+# breaks the system ffmpeg. The tool only spawns system python, deno and
+# ffmpeg, none of which need an ambient LD_LIBRARY_PATH, so clearing it is safe.
+DIR="$(cd "$(dirname "$0")" && pwd)"
+export PATH="$DIR/.venv/bin:$PATH"
+unset LD_LIBRARY_PATH
+exec "$DIR/.venv/bin/python" "$DIR/y2mp3.py" "$@"
