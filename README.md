@@ -67,6 +67,32 @@ chunk). Either flag is optional - `-s 30` means "from 0:30 to the end",
 ./y2mp3 -P -e 45 "https://youtu.be/..."            # first 45 seconds
 ```
 
+## highlights.py - create an audio highlight
+
+`highlights.py` selects energetic parts of a local audio file and joins them
+in their original order into one MP3. It needs Python 3.8+ and `ffmpeg` with
+MP3 encoding support on PATH. It does not need `yt-dlp`.
+
+```bash
+python highlights.py "song.mp3" 60
+python highlights.py "song.mp3" 30.5 -o "short.mp3" -b 256
+```
+
+The second argument is the desired duration in seconds (at least one second).
+By default the output is `<input>.highlights.mp3` at 192 kbps. Existing output
+files are not overwritten, and durations longer than the decoded input are
+rejected.
+
+The tool measures mono loudness in one-second windows, ranks five-second
+blocks by average energy, and uses the strongest blocks. The last selected
+block may be shorter to meet the requested duration; a remainder under one
+second is attached to a selected section when possible. Duration is rounded to
+1/8000 second. The decoded MP3 is checked to within 1 ms of that duration.
+Adjacent blocks are merged; other transitions are hard cuts. This is a
+loudness heuristic, not an understanding of the music: quiet important
+passages can be omitted. MP3 container duration may differ slightly from
+playback duration due to encoder padding.
+
 ## disguise.py - defeat audio-fingerprint matching
 
 `disguise.py` alters an existing audio file (the MP3 from `y2mp3`, or any
